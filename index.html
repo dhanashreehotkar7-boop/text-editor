@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<title>my text editor</title>
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <i class="fas fa-align-left"></i>
+    <i class="fas fa-align-center"></i>
+    <i class="fas fa-align-right"></i>
+
+<body>
+    <h1>Text editor</h1>
+    <nav>
+        <ul>
+            <div class="button-container">
+                <button onclick="editoroption1()" title="Bold Text">
+                    <i class="fa fa-bold" aria-hidden="true"></i>
+                </button>
+                <button onclick="editoroption2()" title="italic text">
+                    <i class="fa fa-italic" aria-hidden="true"></i>
+                </button>
+
+                <button onclick="editoroption3()" title="Uppercase Text">
+                    Upper Case
+                </button>
+                <button onclick="editoroption4()" title="Lowercase Text">
+                    Lower Case
+                </button>
+                <button onclick="editoroption5()" title="Capitalize Text">
+                    Capitalize
+                </button>
+                <button onclick="editoroption6()" title="Clear Text">
+                    Clear Text
+                </button>
+            </div>
+            <div class="button-container">
+                <button onclick="editoroption7()" title="left align">
+                    <i class="fas fa-align-left"></i>
+                </button>
+                <button onclick="editoroption8()" title="right align>
+                 <i class=" fas fa-align-right"></i>
+                </button>
+                <button onclick="editoroption9()" title="center">
+                    <i class="fas fa-align-center"></i>
+                </button>
+            </div>
+
+
+
+            <select id="font text" onchange="font()">
+                <option value="times new roman">times new roman</option>
+                <option value="algerian">algerian</option>
+                <option value="calibri">calibri</option>
+                <option value="arial">arial</option>
+                <option value="roboto">roboto</option>
+            </select>
+
+            <script>
+                fontDropdown.onchange = function () {
+
+                    const fontDropdown = document.getElementById("font text");
+                    document.getElementById("textarea1").style.fontFamily = fontDropdown.value;
+                };
+
+
+                function editoroption1() {
+                    document.getElementById("textarea1")
+                        .style.fontWeight = "bold";
+                }
+                function editoroption2() {
+                    document.getElementById("textarea1")
+                        .style.fontStyle = "italic";
+                }
+
+                function editoroption3() {
+                    document.getElementById("textarea1")
+                        .style.textTransform = "uppercase";
+                }
+                function editoroption4() {
+                    document.getElementById("textarea1")
+                        .style.textTransform = "lowercase";
+                }
+
+                function editoroption5() {
+                    document.getElementById("textarea1")
+                        .style.textTransform = "capitalize";
+                }
+                function editoroption6() {
+                    document.getElementById("textarea1")
+                        .style.fontWeight = "normal";
+                    document.getElementById("textarea1")
+                        .style.textAlign = "left";
+                    document.getElementById("textarea1")
+                        .style.fontStyle = "normal";
+                    document.getElementById("textarea1")
+                        .style.textTransform = "capitalize";
+                    document.getElementById("textarea1")
+                        .value = "";
+                }
+                function editoroption7() {
+                    document.getElementById("textarea1")
+                        .style.textAlign = "left";
+                }
+                function editoroption8() {
+                    document.getElementById("textarea1")
+                        .style.textAlign = "right";
+                }
+                function editoroption9() {
+                    document.getElementById("textarea1")
+                        .style.textAlign = "center";
+                }
+
+            </script>
+
+        </ul>
+        <style>
+            /* styles.css */
+
+            body {
+                font-family: 'Arial', sans-serif;
+                background-color: #f6f3f5;
+                color: #333333;
+                margin: 0;
+                padding: 20px;
+            }
+
+            h1 {
+                text-align: center;
+                color: #4a4a4a;
+            }
+
+            .section {
+                padding: 100px;
+                border-radius: 8px;
+                background-color: #361b46;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+
+            .button-container {
+                display: flex;
+                justify-content: left;
+                margin-bottom: 30px;
+            }
+
+            button {
+                margin: 5px;
+                padding: 10px 30px;
+                border: none;
+                border-radius: 10px;
+                background-color: #a3632e;
+                color: rgb(255, 255, 255);
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+
+            button:hover {
+                background-color: #459da0;
+            }
+
+            textarea1 {
+                width: 100%;
+                height: 150px;
+                padding: 12px;
+                box-sizing: border-box;
+                border: 2px solid #ccc;
+                border-radius: 4px;
+                background-color: #f8f8f8;
+                font-size: 16px;
+                resize: none;
+                font-family: algerian;
+                font-family: calibri;
+                font-family: Arial;
+                font-family: roboto;
+            }
+        </style>
+    </nav>
+
+    <textarea id="textarea1" rows="100" cols="100">
+            </textarea>
+
+    </head>
+</body>
+
+</html>
